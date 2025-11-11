@@ -26,20 +26,19 @@ int main() {
         if (input == "Q" || input == "q") {
             break;  // Exit the while loop, ending the program
         }
-
-        // -------------------------------------------------------------
-        // Check if the input is exactly 16 digits long
-        // -------------------------------------------------------------
-        if (!isCorrectLength(input)) {
-            cout << "Error - card number must contain 16 digits.\n";
-            continue; // Skip to the next loop iteration (ask again)
-        }
-
+       
         // -------------------------------------------------------------
         // Check if the input contains only numeric characters (0–9)
         // -------------------------------------------------------------
         if (!isNumeric(input)) {
             cout << "Error - card number must contain only digits.\n";
+            continue; // Skip to the next loop iteration (ask again)
+        }
+        // -------------------------------------------------------------
+        // Check if the input is exactly 16 digits long
+        // -------------------------------------------------------------
+        if (!isCorrectLength(input)) {
+            cout << "Error - card number must contain 16 digits.\n";
             continue; // Skip to the next loop iteration (ask again)
         }
 
