@@ -99,4 +99,18 @@ bool isCardValid(int digits[], int size) {
     for (int i = size - 1; i >= 0; i--) {
         int digit = digits[i]; // Get the current digit
 
-        // (size - 1 - i) gives the posit
+        // (size - 1 - i) gives the position from the right (0 = last digit)
+        // Double every second digit from the right
+        if ((size - 1 - i) % 2 == 1) {
+            digit *= 2;        // Double the digit
+            if (digit > 9)     // If result is two digits, subtract 9
+                digit -= 9;    // (Same as adding the two digits together)
+        }
+
+        // Add the processed digit to the running total
+        sum += digit;
+    }
+
+    // The number is valid if the total sum is a multiple of 10
+    return (sum % 10 == 0);
+}
